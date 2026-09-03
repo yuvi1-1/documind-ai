@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+
+# Generated RAG files
+backend/vector.index
+backend/chunks.pkl
+
+# Uploaded documents
+backend/documents/*.pdf
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
