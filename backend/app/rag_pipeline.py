@@ -1,6 +1,7 @@
 from sentence_transformers import SentenceTransformer
 from FlagEmbedding import FlagReranker
 import faiss
+import os
 import pickle
 import ollama
 
@@ -14,20 +15,35 @@ reranker = FlagReranker(
     use_fp16=False
 )
 
-index = faiss.read_index("vector.index")
+class DocumentError(Exception):
+    """A problem the user can fix, such as asking before uploading a document."""
 
-with open("chunks.pkl", "rb") as f:
-    chunks = pickle.load(f)
+
+# On a fresh install there is no saved index yet: it is created by the first upload.
+index = None
+chunks = []
+
+if os.path.exists("vector.index") and os.path.exists("chunks.pkl"):
+    index = faiss.read_index("vector.index")
+
+    with open("chunks.pkl", "rb") as f:
+        chunks = pickle.load(f)
 
 
 def retrieve_chunks(query, top_k=3):
+
+    if index is None:
+        raise DocumentError("Upload a PDF before asking a question.")
 
     # Step 1: Retrieve candidate chunks using FAISS
     query_embedding = model.encode([query])
     query_embedding = query_embedding.astype("float32")
     faiss.normalize_L2(query_embedding)
 
-    distances, indices = index.search(query_embedding, 10)
+    distances, indices = index.search(
+        query_embedding,
+        min(10, len(chunks))  # a short document has fewer than 10 chunks
+    )
 
     candidates = []
 
@@ -69,14 +85,20 @@ def process_document(file_path):
 
     print("Processing document...")
 
-    text = load_pdf(file_path)
+    try:
+        text = load_pdf(file_path)
+    except Exception as error:
+        raise DocumentError("This file could not be read as a PDF.") from error
 
-    chunks = split_text(text)
+    new_chunks = split_text(text)
 
-    print("Number of chunks:", len(chunks))
+    if not new_chunks:
+        raise DocumentError("No text was found in this PDF. Scanned pages are not supported.")
+
+    print("Number of chunks:", len(new_chunks))
 
     embeddings = model.encode(
-        chunks,
+        new_chunks,
         show_progress_bar=True
     )
 
@@ -93,9 +115,10 @@ def process_document(file_path):
     faiss.write_index(new_index, "vector.index")
 
     with open("chunks.pkl", "wb") as f:
-        pickle.dump(chunks, f)
-    
-    index = new_index
+        pickle.dump(new_chunks, f)
+
+    # Switch over only when everything above has worked
+    index, chunks = new_index, new_chunks
 
     print("Document indexed successfully!")
 

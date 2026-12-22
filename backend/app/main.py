@@ -1,9 +1,9 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import os
 
-from app.rag_pipeline import generate_answer, process_document
+from app.rag_pipeline import DocumentError, generate_answer, process_document
 
 
 app = FastAPI(
@@ -35,10 +35,13 @@ def health_check():
 @app.post("/ask")
 def ask_question(request: QuestionRequest):
 
-    result = generate_answer(
-        request.question,
-        request.chat_history
-    )
+    try:
+        result = generate_answer(
+            request.question,
+            request.chat_history
+        )
+    except DocumentError as error:
+        raise HTTPException(status_code=400, detail=str(error))
 
     return {
         "question": request.question,
@@ -52,12 +55,15 @@ async def upload_document(file: UploadFile = File(...)):
 
     os.makedirs("documents", exist_ok=True)
 
-    file_path = os.path.join("documents", file.filename)
+    file_path = os.path.join("documents", os.path.basename(file.filename))
 
     with open(file_path, "wb") as buffer:
         buffer.write(await file.read())
 
-    number_of_chunks = process_document(file_path)
+    try:
+        number_of_chunks = process_document(file_path)
+    except DocumentError as error:
+        raise HTTPException(status_code=400, detail=str(error))
 
     return {
         "message": "Document uploaded and indexed successfully",

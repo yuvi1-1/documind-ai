@@ -587,6 +587,8 @@ Start the FastAPI server:
 uvicorn app.main:app --reload
 ```
 
+The first start downloads about 1.3 GB of models. Upload a PDF before asking your first question.
+
 The backend will run at:
 
 ```text
