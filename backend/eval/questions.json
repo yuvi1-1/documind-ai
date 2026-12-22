@@ -1,0 +1,485 @@
+[
+ {
+  "id": 1,
+  "doc": "pods",
+  "question": "What is the smallest thing Kubernetes lets me deploy?",
+  "evidence": "smallest deployable units of computing",
+  "answer_any": [
+   "pod"
+  ]
+ },
+ {
+  "id": 2,
+  "doc": "pods",
+  "question": "Two containers sit in the same Pod. What address can they use to reach each other?",
+  "evidence": "the containers that belong to the Pod can communicate with one another using `localhost`",
+  "answer_any": [
+   "localhost"
+  ]
+ },
+ {
+  "id": 3,
+  "doc": "pods",
+  "question": "My container used more memory than allowed. What kills it?",
+  "evidence": "Memory limits are enforced by the kernel with out-of-memory (OOM) kills",
+  "answer_any": [
+   "oom"
+  ]
+ },
+ {
+  "id": 4,
+  "doc": "pods",
+  "question": "What happens to a container that hits its CPU ceiling?",
+  "evidence": "When a container approaches its CPU limit, the kernel restricts its access to CPU",
+  "answer_any": []
+ },
+ {
+  "id": 5,
+  "doc": "pod-lifecycle",
+  "question": "My container keeps crashing. What is the longest Kubernetes waits before trying to start it again?",
+  "evidence": "that is capped at 300 seconds (5 minutes)",
+  "answer_any": [
+   "300",
+   "5 minutes",
+   "five minutes"
+  ]
+ },
+ {
+  "id": 6,
+  "doc": "pod-lifecycle",
+  "question": "How long must a container run cleanly before the crash delay goes back to the start?",
+  "evidence": "Once a container has executed for 10 minutes without any problems",
+  "answer_any": [
+   "10 minutes",
+   "10-minute",
+   "ten minutes"
+  ]
+ },
+ {
+  "id": 7,
+  "doc": "pod-lifecycle",
+  "question": "Can a Pod be moved to another machine after it has been placed?",
+  "evidence": "Pods are only scheduled once in their lifetime",
+  "answer_any": []
+ },
+ {
+  "id": 8,
+  "doc": "deployment",
+  "question": "During an update, what share of my desired Pods stays running unless I change the settings?",
+  "evidence": "at least 75% of the desired number of Pods are up",
+  "answer_any": [
+   "75%",
+   "75"
+  ]
+ },
+ {
+  "id": 9,
+  "doc": "deployment",
+  "question": "How far above the desired count can a rolling update go by default?",
+  "evidence": "at most 125% of the desired number of Pods are up",
+  "answer_any": [
+   "125%",
+   "25%",
+   "125",
+   "25"
+  ]
+ },
+ {
+  "id": 10,
+  "doc": "deployment",
+  "question": "What kind of change makes a Deployment start a new rollout?",
+  "evidence": "rollout is triggered if and only if the Deployment's Pod template",
+  "answer_any": [
+   "template"
+  ]
+ },
+ {
+  "id": 11,
+  "doc": "deployment",
+  "question": "I picked the wrong label selector for a Deployment. Can I edit it?",
+  "evidence": "label selector is **immutable** after creation",
+  "answer_any": [
+   "immutable",
+   "delete",
+   "recreate",
+   "cannot",
+   "can't"
+  ]
+ },
+ {
+  "id": 12,
+  "doc": "deployment",
+  "question": "Is it possible to go back to an older version while a rollout is paused?",
+  "evidence": "You cannot rollback a paused Deployment until you resume it",
+  "answer_any": [
+   "resume"
+  ]
+ },
+ {
+  "id": 13,
+  "doc": "deployment",
+  "question": "Which setting controls how many old ReplicaSets are kept?",
+  "evidence": "You can set `.spec.revisionHistoryLimit` field in a Deployment",
+  "answer_any": [
+   "revisionhistorylimit"
+  ]
+ },
+ {
+  "id": 14,
+  "doc": "statefulset",
+  "question": "In what order does a StatefulSet replace its Pods during an update?",
+  "evidence": "from the largest ordinal to the smallest",
+  "answer_any": [
+   "largest",
+   "highest",
+   "descending"
+  ]
+ },
+ {
+  "id": 15,
+  "doc": "statefulset",
+  "question": "If I remove a StatefulSet, do I lose its disks?",
+  "evidence": "PersistentVolume Claims are not deleted when the Pods, or StatefulSet are deleted",
+  "answer_any": [
+   "not deleted",
+   "not lose",
+   "no"
+  ]
+ },
+ {
+  "id": 16,
+  "doc": "statefulset",
+  "question": "Which other object must I create so StatefulSet Pods get stable network names?",
+  "evidence": "StatefulSets currently require a Headless Service",
+  "answer_any": [
+   "headless"
+  ]
+ },
+ {
+  "id": 17,
+  "doc": "statefulset",
+  "question": "How do I roll out a new version to only some Pods of a StatefulSet first?",
+  "evidence": "update strategy can be partitioned",
+  "answer_any": [
+   "partition"
+  ]
+ },
+ {
+  "id": 18,
+  "doc": "statefulset",
+  "question": "What number does the first Pod of a StatefulSet get?",
+  "evidence": "pods will be assigned ordinals from 0 up through N-1",
+  "answer_any": [
+   "0"
+  ]
+ },
+ {
+  "id": 19,
+  "doc": "daemonset",
+  "question": "Which restart policy does a DaemonSet Pod need?",
+  "evidence": "must have a `RestartPolicy` equal to `Always`",
+  "answer_any": [
+   "always"
+  ]
+ },
+ {
+  "id": 20,
+  "doc": "daemonset",
+  "question": "Can I manage static Pods with kubectl the way I manage DaemonSet Pods?",
+  "evidence": "static Pods cannot be managed with kubectl",
+  "answer_any": [
+   "cannot",
+   "can't",
+   "no"
+  ]
+ },
+ {
+  "id": 21,
+  "doc": "job",
+  "question": "How many times is a failed Job retried if I set nothing?",
+  "evidence": "The `.spec.backoffLimit` is set by default to 6",
+  "answer_any": [
+   "6",
+   "six"
+  ]
+ },
+ {
+  "id": 22,
+  "doc": "job",
+  "question": "How many Pods does a Job run at once when I leave parallelism out?",
+  "evidence": "You can set `.spec.parallelism`, or leave it unset and it will default to 1",
+  "answer_any": [
+   "1",
+   "one"
+  ]
+ },
+ {
+  "id": 23,
+  "doc": "job",
+  "question": "What is the only thing I have to fill in under a Job's spec?",
+  "evidence": "The `.spec.template` is the only required field of the `.spec`",
+  "answer_any": [
+   "template"
+  ]
+ },
+ {
+  "id": 24,
+  "doc": "cron-jobs",
+  "question": "How long can the name of a CronJob be?",
+  "evidence": "the name must be no longer than 52 characters",
+  "answer_any": [
+   "52"
+  ]
+ },
+ {
+  "id": 25,
+  "doc": "cron-jobs",
+  "question": "How often does the CronJob controller look for work?",
+  "evidence": "This is because the CronJob controller checks things every 10 seconds",
+  "answer_any": [
+   "10"
+  ]
+ },
+ {
+  "id": 26,
+  "doc": "cron-jobs",
+  "question": "What happens when a CronJob has missed over a hundred runs?",
+  "evidence": "If there are more than 100 missed schedules",
+  "answer_any": [
+   "toomanymissedtimes",
+   "most recent",
+   "warning"
+  ]
+ },
+ {
+  "id": 27,
+  "doc": "cron-jobs",
+  "question": "Can I put the time zone inside the schedule string?",
+  "evidence": "is **not officially supported** (and never has been)",
+  "answer_any": [
+   "not"
+  ]
+ },
+ {
+  "id": 28,
+  "doc": "service",
+  "question": "Which kind of Service do I get if I don't choose one?",
+  "evidence": "This is the default that is used if you don't explicitly specify a `type` for a Service",
+  "answer_any": [
+   "clusterip"
+  ]
+ },
+ {
+  "id": 29,
+  "doc": "service",
+  "question": "Which network protocol does a Service use unless told otherwise?",
+  "evidence": "The default protocol for Services is TCP",
+  "answer_any": [
+   "tcp"
+  ]
+ },
+ {
+  "id": 30,
+  "doc": "service",
+  "question": "Which ports can a NodePort Service be given by default?",
+  "evidence": "default NodePort range 30000-32767",
+  "answer_any": [
+   "30000"
+  ]
+ },
+ {
+  "id": 31,
+  "doc": "service",
+  "question": "How do I point a Service at an outside DNS name?",
+  "evidence": "map a Service to a DNS name, not to a typical selector",
+  "answer_any": [
+   "externalname"
+  ]
+ },
+ {
+  "id": 32,
+  "doc": "service",
+  "question": "I want direct access to Pods without load balancing or a cluster IP. What do I set?",
+  "evidence": "by explicitly specifying `\"None\"` for the cluster IP address",
+  "answer_any": [
+   "none",
+   "headless"
+  ]
+ },
+ {
+  "id": 33,
+  "doc": "service",
+  "question": "How full does an EndpointSlice get before a new one is made?",
+  "evidence": "once the existing EndpointSlices all contain at least 100 endpoints",
+  "answer_any": [
+   "100"
+  ]
+ },
+ {
+  "id": 34,
+  "doc": "network-policies",
+  "question": "With no policies at all, which traffic can reach my Pods?",
+  "evidence": "if no policies exist in a namespace, then all ingress and egress traffic is allowed",
+  "answer_any": [
+   "all"
+  ]
+ },
+ {
+  "id": 35,
+  "doc": "network-policies",
+  "question": "I blocked all outgoing traffic and now name lookups fail. Why?",
+  "evidence": "A default deny-all egress policy also blocks DNS traffic",
+  "answer_any": [
+   "dns"
+  ]
+ },
+ {
+  "id": 36,
+  "doc": "network-policies",
+  "question": "I created a NetworkPolicy but nothing is being blocked. What does the cluster need?",
+  "evidence": "you must be using a networking solution which supports NetworkPolicy",
+  "answer_any": [
+   "plugin",
+   "solution",
+   "cni"
+  ]
+ },
+ {
+  "id": 37,
+  "doc": "secret",
+  "question": "Are Secrets encrypted out of the box?",
+  "evidence": "stored unencrypted in the API server's underlying data store",
+  "answer_any": [
+   "unencrypted",
+   "not encrypted",
+   "no"
+  ]
+ },
+ {
+  "id": 38,
+  "doc": "secret",
+  "question": "What is the biggest Secret I can store?",
+  "evidence": "Individual Secrets are limited to 1MiB in size",
+  "answer_any": [
+   "1"
+  ]
+ },
+ {
+  "id": 39,
+  "doc": "secret",
+  "question": "How can I write a Secret without encoding the values myself?",
+  "evidence": "If you do not want to perform the base64 encoding, you can choose to use the `stringData` field",
+  "answer_any": [
+   "stringdata",
+   "1MiB",
+   "1 MiB"
+  ]
+ },
+ {
+  "id": 40,
+  "doc": "secret",
+  "question": "Which Secret type is used when I leave the type out?",
+  "evidence": "`Opaque` is the default Secret type",
+  "answer_any": [
+   "opaque"
+  ]
+ },
+ {
+  "id": 41,
+  "doc": "configmap",
+  "question": "My settings file is 3 MB. Will it fit in a ConfigMap?",
+  "evidence": "The data stored in a ConfigMap cannot exceed 1 MiB",
+  "answer_any": [
+   "1",
+   "no"
+  ]
+ },
+ {
+  "id": 42,
+  "doc": "configmap",
+  "question": "Can a Pod read a ConfigMap from a different namespace?",
+  "evidence": "The Pod and the ConfigMap must be in the same namespace",
+  "answer_any": [
+   "same",
+   "no",
+   "1MiB",
+   "1 MiB"
+  ]
+ },
+ {
+  "id": 43,
+  "doc": "persistent-volumes",
+  "question": "How do I make sure exactly one Pod in the cluster can write to a volume?",
+  "evidence": "Use ReadWriteOncePod access mode if you want to ensure that only one pod",
+  "answer_any": [
+   "readwriteoncepod"
+  ]
+ },
+ {
+  "id": 44,
+  "doc": "persistent-volumes",
+  "question": "What happens to a dynamically created volume when its claim is removed?",
+  "evidence": "inherit the reclaim policy of their StorageClass, which defaults to `Delete`",
+  "answer_any": [
+   "delete"
+  ]
+ },
+ {
+  "id": 45,
+  "doc": "persistent-volumes",
+  "question": "Which file systems can be grown?",
+  "evidence": "only resize volumes containing a file system if the file system is XFS, Ext3, or Ext4",
+  "answer_any": [
+   "xfs"
+  ]
+ },
+ {
+  "id": 46,
+  "doc": "persistent-volumes",
+  "question": "Can two claims share one PersistentVolume?",
+  "evidence": "A PVC to PV binding is a one-to-one mapping",
+  "answer_any": [
+   "one-to-one",
+   "no"
+  ]
+ },
+ {
+  "id": 47,
+  "doc": "nodes",
+  "question": "How long after a machine goes silent does Kubernetes begin evicting its Pods?",
+  "evidence": "waits 5 minutes between marking the node as `Unknown` and submitting the first eviction request",
+  "answer_any": [
+   "5",
+   "five"
+  ]
+ },
+ {
+  "id": 48,
+  "doc": "nodes",
+  "question": "What share of broken machines in a zone makes Kubernetes slow down evictions?",
+  "evidence": "`--unhealthy-zone-threshold` (default 0.55)",
+  "answer_any": [
+   "0.55",
+   "55"
+  ]
+ },
+ {
+  "id": 49,
+  "doc": "garbage-collection",
+  "question": "How often are unused images cleaned up?",
+  "evidence": "garbage collection on unused images every five minutes",
+  "answer_any": [
+   "five",
+   "5"
+  ]
+ },
+ {
+  "id": 50,
+  "doc": "leases",
+  "question": "Which namespace holds the objects that record node heartbeats?",
+  "evidence": "matching name in the `kube-node-lease` namespace",
+  "answer_any": [
+   "kube-node-lease"
+  ]
+ }
+]
