@@ -16,6 +16,8 @@ python -m eval.run_eval --answers       # also generates answers with llama3.2:3
 python -m eval.run_eval --keyword-only  # no model downloads
 ```
 
+Latest results: [RESULTS.md](RESULTS.md). They come from one run on a MacBook Air; the scores were identical on a second run.
+
 Results are written to `eval/RESULTS.md` and `eval/results.json`.
 
 **How it is scored.** Each question has an evidence passage copied word for word from the documents. A retrieved chunk
